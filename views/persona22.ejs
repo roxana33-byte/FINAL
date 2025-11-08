@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1><%= title %></h1>
+  <p><a href="/persona/add">+ Agregar</a></p>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Deuda</th><th>Teléfono</th><th>Dirección</th><th>NIT</th><th>Precio</th><th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (rows && rows.length) { %>
+        <% rows.forEach(r => { %>
+          <tr>
+            <td><%= r.ID_CLIENTE %></td>
+            <td><%= r.DEUDA != null ? Number(r.DEUDA).toFixed(2) : '0.00' %></td>
+            <td><%= r.TELEFONO || '' %></td>
+            <td><%= r.DIRECCION || '' %></td>
+            <td><%= r.NIT || '' %></td>
+            <td><%= r.PRECIO != null ? Number(r.PRECIO).toFixed(2) : '' %></td>
+            <td>
+              <a href="/persona/edit/<%= r.ID_CLIENTE %>">Editar</a>
+              <form method="post" action="/persona/delete/<%= r.ID_CLIENTE %>" style="display:inline">
+                <button type="submit" onclick="return confirm('¿Eliminar registro <%= r.ID_CLIENTE %>?')">Eliminar</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      <% } else { %>
+          <tr><td colspan="7">Sin datos.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+  <% if (errors && errors.length) { %>
+    <ul class="errors">
+      <% errors.forEach(e => { %><li><%= e.msg %></li><% }) %>
+    </ul>
+  <% } %>
+</body>
+</html>

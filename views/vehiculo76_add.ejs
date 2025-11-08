@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title><%= title %></title><link rel="stylesheet" href="/style.css"></head>
+<body>
+  <h1><%= title %></h1>
+  <form method="post">
+    <label>Marca <input name="MARCA_76" value="<%= form.MARCA_76 || '' %>"></label><br>
+    <label>Modelo <input name="MODELO_76" value="<%= form.MODELO_76 || '' %>"></label><br>
+    <label>Precio <input type="number" step="0.01" name="PRECIO_76" value="<%= form.PRECIO_76 || '' %>"></label><br>
+    <label>Cantidad <input type="number" name="CANTIDAD_76" value="<%= form.CANTIDAD_76 || '' %>"></label><br>
+    <button type="submit">Guardar en BD</button>
+    <a href="/vehiculo76">Cancelar</a>
+  </form>
+  <% if (errors && errors.length) { %><ul class="errors"><% errors.forEach(e => { %><li><%= e.msg %></li><% }) %></ul><% } %>
+</body></html>

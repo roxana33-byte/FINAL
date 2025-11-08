@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1><%= title %></h1>
+  <p><a href="/vehiculo76/add">+ Agregar Vehículo</a></p>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Marca</th><th>Modelo</th><th>Precio</th><th>Cantidad</th><th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (rows && rows.length) { %>
+        <% rows.forEach(r => { %>
+          <tr>
+            <td><%= r.ID_VEHICULO_76 %></td>
+            <td><%= r.MARCA_76 %></td>
+            <td><%= r.MODELO_76 %></td>
+            <td><%= r.PRECIO_76 %></td>
+            <td><%= r.CANTIDAD_76 %></td>
+            <td>
+              <a href="/vehiculo76/show/<%= r.ID_VEHICULO_76 %>">Mostrar</a>
+              <a href="/vehiculo76/edit/<%= r.ID_VEHICULO_76 %>">Editar</a>
+              <form method="post" action="/vehiculo76/delete/<%= r.ID_VEHICULO_76 %>" style="display:inline">
+                <button type="submit" onclick="return confirm('Eliminar este registro?')">Eliminar</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      <% } else { %>
+          <tr><td colspan="6">Sin datos.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+  <% if (errors && errors.length) { %>
+    <ul class="errors">
+      <% errors.forEach(e => { %><li><%= e.msg %></li><% }) %>
+    </ul>
+  <% } %>
+</body>
+</html>

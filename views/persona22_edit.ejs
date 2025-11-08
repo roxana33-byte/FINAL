@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1><%= title %></h1>
+  <form method="post">
+    <label>Deuda (Q)
+  <input type="number" step="0.01" name="DEUDA" value="<%= form.DEUDA || '' %>"></label><br>
+    <label>Teléfono <input name="TELEFONO" value="<%= form.TELEFONO || '' %>" maxlength="12"></label><br>
+    <label>Dirección <input name="DIRECCION" value="<%= form.DIRECCION || '' %>" maxlength="100"></label><br>
+    <label>NIT <input name="NIT" value="<%= form.NIT || '' %>" maxlength="20"></label><br>
+    <label>Precio <input type="number" step="0.01" name="PRECIO" value="<%= form.PRECIO || '' %>"></label><br>
+    <button type="submit">Modificar en BD</button>
+    <a href="/persona">Cancelar</a>
+  </form>
+  <% if (errors && errors.length) { %>
+    <ul class="errors">
+      <% errors.forEach(e => { %><li><%= e.msg %></li><% }) %>
+    </ul>
+  <% } %>
+</body>
+</html>
